@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Проверка выпуска</title><pre id="o">…</pre><script>
+const W="08032b8a75b4fae5e3aeca43a16f900952e0219b34ad852bbbff141f8530b449",o=document.getElementById("o");o.textContent="";
+(async()=>{for(const b of ["https://lampada-app.github.io/","https://zhdanovivan24-byte.github.io/Molitvoslov/"]){
+ for(const f of ["apk/version.json"])try{const r=await fetch(b+f+"?t="+Date.now(),{cache:"no-store"});o.textContent+=b+f+" "+r.status+" "+(await r.text()).slice(0,95)+"\n"}catch(e){o.textContent+=b+f+" ОШИБКА "+e+"\n"}
+ for(const f of ["apk/lampada-1.0.124.apk","apk/molitvoslov.apk"])try{const r=await fetch(b+f+"?t="+Date.now(),{cache:"no-store"}),a=await r.arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",a))].map(x=>x.toString(16).padStart(2,"0")).join("");o.textContent+=b+f+" "+r.status+" "+a.byteLength+" "+(h==W?"СОВПАЛ":"НЕ ТОТ "+h.slice(0,12))+"\n"}catch(e){o.textContent+=b+f+" ОШИБКА "+e+"\n"}
+ try{const t=await(await fetch(b+"?t="+Date.now(),{cache:"no-store"})).text();o.textContent+=b+" newAddr="+t.includes('id="newAddr"')+" mvCard="+t.includes('id="mvCard"')+" SITE="+t.includes('const SITE = "https://lampada-app.github.io/"')+"\n"}catch(e){}
+}o.textContent+="КОНЕЦ"})();</script>
