@@ -1,5 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Проверка выпуска</title><pre id="o">Проверяю…
-</pre><script>
-const o=document.getElementById("o"),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
-(async()=>{for(const b of ["https://lampada-app.github.io/","https://zhdanovivan24-byte.github.io/Molitvoslov/"]){for(const f of ["apk/version.json","index.html","sw.js","data/lessons.json","apk/lampada-1.0.127.apk","apk/molitvoslov.apk"])try{const r=await fetch(b+f+"?t="+Date.now(),{cache:"no-store"}),a=await r.arrayBuffer();o.textContent+=b+f+" "+r.status+" "+a.byteLength+" "+hex(await crypto.subtle.digest("SHA-256",a)).slice(0,16)+(/version/.test(f)?" "+new TextDecoder().decode(a).slice(0,70):"")+"\n"}catch(e){o.textContent+=b+f+" ОШИБКА "+e+"\n"}}o.textContent+="ГОТОВО"})()
-</script>
