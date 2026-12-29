@@ -1032,7 +1032,7 @@ function dayInfo(d){
 }
 // Офлайн-данные: святые и чтения 2027 года, полные правила и акафисты (грузятся по требованию)
 const DATA = {};
-function loadData(n){ if (!DATA[n]) DATA[n] = Promise.resolve().then(() => fetch("data/" + (n == "lessons" ? "lessons-p2" : n == "otkrytki" ? "otkrytki-p2" : n) + ".json")).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete DATA[n]; throw e; }); return DATA[n]; }
+function loadData(n){ if (!DATA[n]) DATA[n] = Promise.resolve().then(() => fetch("data/" + (n == "lessons" ? "lessons-p2" : n == "otkrytki" ? "otkrytki-p3" : n) + ".json")).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete DATA[n]; throw e; }); return DATA[n]; }
 // Святые: data/saints2027.json, data/saints2028.json (2028 — неподвижные памяти по старому стилю из месяцеслова 2027, 29 февраля ст. ст. — прп. Кассиан).
 // Чтения: data/readings2027.json, data/readings2028.json (2028 — по дневным страницам «Азбуки веры»; день без чтений — пустой список и ссылка). Год без файла — справка о праздниках и постах считается сама, святые и чтения — ссылкой на «Азбуку веры».
 const SAINT_Y = [2027, 2028], READ_Y = [2027, 2028], SY = {}, RY = {};
